@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">PhotoPDF</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!-- AdMob App ID (Test ID) -->
+    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+    <!-- AdMob Banner Unit ID (Test ID) -->
+    <string name="admob_banner_unit_id">ca-app-pub-3940256099942544/6300978111</string>
+    <!-- AdMob Interstitial Unit ID (Test ID) -->
+    <string name="admob_interstitial_unit_id">ca-app-pub-3940256099942544/1033173712</string>
+    <!-- AdMob Rewarded Unit ID (Test ID) -->
+    <string name="admob_rewarded_unit_id">ca-app-pub-3940256099942544/5224354917</string>
+</resources>

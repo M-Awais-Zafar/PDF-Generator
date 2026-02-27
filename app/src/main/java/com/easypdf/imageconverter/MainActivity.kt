@@ -1,0 +1,66 @@
+package com.easypdf.imageconverter
+
+import android.graphics.Color
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import com.easypdf.imageconverter.databinding.ActivityMainBinding
+import com.easypdf.imageconverter.ui.fragments.PDFFragment
+import com.easypdf.imageconverter.ui.fragments.PictureFragment
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.MobileAds
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+
+        window.statusBarColor = Color.BLACK
+
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        val view = binding.root
+        setContentView(view)
+
+        // Initialize Mobile Ads SDK
+        MobileAds.initialize(this) {}
+        val adRequest = AdRequest.Builder().build()
+        binding.adView.loadAd(adRequest)
+
+        loadPicturesfragment()
+
+        binding.bottomNavigationMenu.setOnItemSelectedListener {
+            when (it.itemId) {
+                R.id.bottom_menu_pictures -> {
+                    loadPicturesfragment()
+                }
+                R.id.bottom_menu_pdfs -> {
+                    loadPdfFragment()
+                }
+            }
+            return@setOnItemSelectedListener true
+        }
+    }
+
+    private fun loadPicturesfragment() {
+        title = "Pictures"
+        val pictureListFragment = PictureFragment()
+        val fragmentTransaction = supportFragmentManager.beginTransaction()
+
+        fragmentTransaction.replace(R.id.frameLayout, pictureListFragment,"PictureFragment")
+        fragmentTransaction.commit()
+    }
+
+    private fun loadPdfFragment() {
+        title = "PDF List"
+        val pdfListFragment = PDFFragment()
+        val fragmentTransaction = supportFragmentManager.beginTransaction()
+
+        fragmentTransaction.replace(R.id.frameLayout, pdfListFragment, "PDFFragment")
+        fragmentTransaction.commit()
+    }
+
+
+}
